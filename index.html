@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fa" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>گلس‌یاب</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef4f6;--card:#fff;--ink:#102a33;--mute:#56707a;--line:#cbdde2;--acc:#0b7285;--on:#fff;--bad:#b3261e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b21;--card:#152a32;--ink:#e6f3f6;--mute:#93b0ba;--line:#2a4650;--acc:#5cc8da;--on:#062028;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1b21;--card:#152a32;--ink:#e6f3f6;--mute:#93b0ba;--line:#2a4650;--acc:#5cc8da;--on:#062028;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.7}
+main{max-width:480px;margin:auto;padding:16px}
+h1{margin:0 0 8px;font-size:1.6rem}
+input,button{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 14px}
+input{width:100%}
+#q{font-size:1.25rem;border:2px solid var(--acc)}
+button{cursor:pointer}
+.primary{background:var(--acc);color:var(--on);border:0;font-weight:600}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px 6px 18px 6px;padding:14px;margin-top:12px}
+h2{margin:0;font-size:1.1rem}
+p{margin:4px 0;color:var(--mute)}
+.row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.row b{flex:1}
+.out{color:var(--bad)}
+details{margin-top:24px}
+summary{cursor:pointer;font-weight:600}
+form{display:grid;gap:8px;margin-top:10px}
+#top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;display:grid;gap:8px;z-index:5}
+details{margin-top:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>گلس‌یاب</h1>
+<div id="top">
+<input id="q" type="search" placeholder="مدل گوشی؛ مثلاً 13 pro" aria-label="جستجوی مدل گوشی">
+<button id="add" class="primary" type="button">➕ افزودن گلس</button>
+</div>
+<details id="box">
+<summary>افزودن یا ویرایش گلس</summary>
+<form id="f">
+<input id="n" required placeholder="نام گلس (مثلاً گلس A54)">
+<input id="m" required placeholder="مدل‌های سازگار، با ویرگول جدا کنید">
+<input id="s" placeholder="محل در قفسه">
+<input id="c" type="number" min="0" inputmode="numeric" placeholder="تعداد موجود">
+<button class="primary">ذخیره گلس</button>
+<p id="msg"></p>
+</form>
+</details>
+<p id="st" role="status"></p>
+<div id="list" aria-live="polite"></div>
+<div class="row"><button id="exp">پشتیبان‌گیری</button></div>
+<p>بازیابی پشتیبان: <input id="imp" type="file" accept=".json"></p>
+</main>
+<script>
+const seed=`گلس ۶٫۱ اینچ آیفون ۱۳|iPhone 13, iPhone 13 Pro, iPhone 14, iPhone 16e
+گلس ۶٫۱ اینچ آیفون ۱۲|iPhone 12, iPhone 12 Pro
+گلس ۶٫۱ اینچ آیفون ۱۱|iPhone 11, iPhone XR
+گلس ۵٫۸ اینچ|iPhone X, iPhone XS, iPhone 11 Pro
+گلس ۶٫۵ اینچ|iPhone XS Max, iPhone 11 Pro Max
+گلس آیفون ۶ تا SE|iPhone 6, iPhone 6s, iPhone 7, iPhone 8, iPhone SE 2020, iPhone SE 2022
+گلس آیفون پلاس قدیمی|iPhone 6 Plus, iPhone 6s Plus, iPhone 7 Plus, iPhone 8 Plus
+گلس آیفون مینی|iPhone 12 mini, iPhone 13 mini
+گلس آیفون ۱۲ پرومکس|iPhone 12 Pro Max
+گلس آیفون ۱۳ پرومکس|iPhone 13 Pro Max, iPhone 14 Plus
+گلس آیفون ۱۵|iPhone 14 Pro, iPhone 15, iPhone 15 Pro, iPhone 16
+گلس آیفون ۱۵ پرومکس|iPhone 14 Pro Max, iPhone 15 Plus, iPhone 15 Pro Max, iPhone 16 Plus
+گلس ۶٫۳ اینچ آیفون|iPhone 16 Pro, iPhone 17, iPhone 17 Pro
+گلس ۶٫۹ اینچ آیفون|iPhone 16 Pro Max, iPhone 17 Pro Max
+گلس گروه A12|Samsung A02s, A03s, A04, A04s, A12, A13, A32 5G, M12
+گلس A50|Samsung A20, A30, A30s, A50, A50s, M30s
+گلس A52|Samsung A52, A52s, A53
+گلس A15|Samsung A15, A25
+گلس A35|Samsung A35, A55
+گلس A05|Samsung A05, A05s, A06
+گلس A14|Samsung A14
+گلس A23|Samsung A23
+گلس A33|Samsung A33
+گلس A34|Samsung A34
+گلس A54|Samsung A54
+گلس A16|Samsung A16, A26
+گلس S23|Samsung S23
+گلس S24|Samsung S24
+گلس S25|Samsung S25
+گلس Note 11|Redmi Note 11, Redmi Note 11S, Redmi Note 12S, Poco M4 Pro
+گلس Note 12 5G|Redmi Note 12, Poco X5
+گلس Note 12 Pro 5G|Redmi Note 12 Pro 5G, Redmi Note 12 Pro+, Poco X5 Pro
+گلس Note 13 4G|Redmi Note 13 4G, Redmi Note 13 Pro 4G, Poco M6 Pro
+گلس Note 13 5G|Redmi Note 13 5G
+گلس Note 13 Pro 5G|Redmi Note 13 Pro 5G, Poco X6
+گلس Redmi 12|Redmi 12 4G, Redmi 12 5G, Redmi 13 5G, Poco M6 Plus
+گلس Redmi 13C|Redmi 13C, Poco C65, Poco M6 5G
+گلس Redmi 10C|Redmi 10C, Poco C40
+گلس Xiaomi 13|Xiaomi 13, Xiaomi 14`.split("\n").map(l=>{const[n,m]=l.split("|");return{n,m,s:"",c:0}});
+let data=seed;
+try{const v=JSON.parse(localStorage.getItem("glass2")),d=JSON.parse(localStorage.getItem("glass"));if(Array.isArray(v))data=v;else if(Array.isArray(d))data=d.concat(seed.filter(x=>!d.some(y=>y.n===x.n)))}catch(e){}
+let editing=null;
+const $=id=>document.getElementById(id);
+const norm=t=>t.toLowerCase()
+ .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+ .replace(/آیفون|ایفون/g,"iphone").replace(/پرو/g,"pro").replace(/مکس/g,"max")
+ .replace(/سامسونگ/g,"samsung").replace(/شیائومی/g,"xiaomi")
+ .replace(/ردمی/g,"redmi").replace(/نوت/g,"note").replace(/پوکو/g,"poco")
+ .replace(/samsung|galaxy|گلکسی|xiaomi/g,"")
+ .replace(/[\s\-‌]/g,"");
+function save(){try{localStorage.setItem("glass2",JSON.stringify(data));return true}catch(e){return false}}
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function render(){
+ const q=norm($("q").value),L=$("list");L.textContent="";
+ const found=data.filter(g=>norm(g.n+","+g.m).includes(q));
+ if(!found.length)L.append(el("p","گلسی برای این مدل ثبت نشده. از «افزودن گلس جدید» بالای صفحه اضافه‌اش کنید."));
+ found.forEach(g=>{
+  const a=el("article");
+  const m=el("p",g.m);m.dir="auto";
+  a.append(el("h2",g.n),m);
+  if(g.s)a.append(el("p","قفسه: "+g.s));
+  const r=el("div","", "row");
+  r.append(el("b",g.c>0?"موجودی":"ناموجود",g.c>0?"":"out"));
+  const num=el("input");num.type="number";num.min=0;num.inputMode="numeric";num.value=g.c;num.style.width="90px";num.setAttribute("aria-label","تعداد موجودی");
+  num.onchange=()=>{g.c=Math.max(0,parseInt(num.value)||0);save();render()};r.append(num);
+  [["+",1],["−",-1]].forEach(([t,d])=>{
+   const b=el("button",t);b.setAttribute("aria-label",d>0?"افزایش موجودی":"کاهش موجودی");
+   b.onclick=()=>{g.c=Math.max(0,g.c+d);save();render()};r.append(b)});
+  a.append(r);
+  const t=el("div","","row"),ed=el("button","ویرایش"),del=el("button","حذف","out");
+  ed.onclick=()=>{editing=g;$("n").value=g.n;$("m").value=g.m;$("s").value=g.s;$("c").value=g.c;$("msg").textContent="در حال ویرایش «"+g.n+"»";$("box").open=true;$("box").scrollIntoView()};
+  del.onclick=()=>{if(del.textContent==="حذف"){del.textContent="برای حذف دوباره بزنید";return}data=data.filter(x=>x!==g);if(editing===g){editing=null;$("f").reset();$("msg").textContent=""}save();render()};
+  t.append(ed,del);a.append(t);L.append(a)
+ })
+}
+$("q").oninput=render;
+$("f").onsubmit=e=>{
+ e.preventDefault();
+ const item={n:$("n").value.trim(),m:$("m").value.replace(/،/g,","),s:$("s").value,c:Math.max(0,parseInt($("c").value)||0)};
+ if(editing)Object.assign(editing,item);else data.unshift(item);
+ editing=null;
+ $("st").textContent=save()?"«"+item.n+"» ذخیره شد و بالای فهرست است.":"ذخیره روی این گوشی ممکن نشد.";
+ e.target.reset();$("msg").textContent="";$("q").value="";$("box").open=false;render();scrollTo(0,0)
+};
+$("add").onclick=()=>{editing=null;$("f").reset();$("msg").textContent="";$("box").open=true;$("n").focus()};
+$("exp").onclick=()=>{const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));l.download="glass-backup.json";l.click()};
+$("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());if(!Array.isArray(d)||!d.every(x=>typeof x.n==="string"&&typeof x.m==="string"))throw 0;
+  if(confirm("اطلاعات فعلی جایگزین شود؟")){data=d;editing=null;save();render()}}
+ catch(x){$("st").textContent="فایل پشتیبان معتبر نیست."}
+ e.target.value=""};
+render();
+</script>
+</body>
+</html>
